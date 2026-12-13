@@ -1,7 +1,7 @@
 /* PLĐC Ôn thi (web). Dữ liệu tĩnh, tiến độ lưu trong localStorage của trình duyệt. */
 'use strict';
 
-const APP_VERSION = '1.3.1';
+const APP_VERSION = '1.3.2';
 const STORE_KEY = 'pldc_onthi_progress_v1';
 const THEORY_CACHE = 'pldc-theory-v2';
 const THEORY_REV = '2';
@@ -379,7 +379,11 @@ function startReview(topic) {
   const key = 'review:' + topic;
   let s = Store.session(key);
   if (!s) s = Store.newSession(key, topic === 'all' ? 'Ôn tổng hợp' : 'Ôn: ' + TOPIC_NAME[topic], 'review', Bank.topicNs(topic), Store.settings.mode);
-  else s.mode = Store.settings.mode;
+  else {
+    s.mode = Store.settings.mode;
+    const extra = Bank.topicNs(topic).filter((n) => !s.qids.includes(n));
+    if (extra.length) s.qids.push(...extra); // câu mới thêm vào bộ đề nằm cuối lượt đang ôn
+  }
   openSession(s);
 }
 function startExam(forceNew) {
