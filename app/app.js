@@ -1,7 +1,7 @@
 /* PLĐC Ôn thi (web). Dữ liệu tĩnh, tiến độ lưu trong localStorage của trình duyệt. */
 'use strict';
 
-const APP_VERSION = '1.3.2';
+const APP_VERSION = '1.4.0';
 const STORE_KEY = 'pldc_onthi_progress_v1';
 const THEORY_CACHE = 'pldc-theory-v2';
 const THEORY_REV = '2';
@@ -60,11 +60,18 @@ const Bank = {
     this.byN = {};
     for (const q of data) this.byN[q.n] = q;
     this.objective = data.filter((q) => q.kind !== 'essay').map((q) => q.n);
+    this.review = data.filter((q) => q.ask || (q.diff && q.diff.length)).map((q) => q.n);
   },
   get(n) { return this.byN[n]; },
   topicNs(topic) { return this.items.filter((q) => topic === 'all' || q.topic === topic).map((q) => q.n); },
 };
 const correctSet = (q) => [...(q.ans || [])].sort();
+function reviewWhy(q) {
+  const r = [];
+  if (q.askWhy) r.push(q.askWhy);
+  if (q.diff && q.diff.length) r.push(q.diff.map(([a, b]) => `${a} chọn “${b}”`).join('; ') + `, khác đáp án ${ansLabel(q, correctSet(q))} đang dùng.`);
+  return r.join(' ');
+}
 const isCorrect = (q, chosen) => JSON.stringify([...(chosen || [])].sort()) === JSON.stringify(correctSet(q));
 const optsOf = (q) => (q.kind === 'tf' ? TF_OPTS : q.opts);
 function ansLabel(q, keys) {
@@ -165,17 +172,18 @@ function updateCounts() {
   const bm = $('#cnt-bm'), wr = $('#cnt-wr');
   if (bm) bm.textContent = Store.bookmarks().length || '';
   if (wr) wr.textContent = Store.wrongList().length || '';
+  const rv = $('#cnt-rv'); if (rv) rv.textContent = Bank.review.length || '';
 }
 
 function render() {
   const r = (location.hash || '#home').slice(1) || 'home';
-  App.route = ['home', 'quiz', 'bookmark', 'wrong', 'theory', 'cheat'].includes(r) ? r : 'home';
+  App.route = ['home', 'quiz', 'bookmark', 'wrong', 'review', 'theory', 'cheat'].includes(r) ? r : 'home';
   $$('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.r === App.route));
   closeOverlay();
   const main = $('#main');
   main.classList.toggle('quizmode', App.route === 'quiz' && !!App.session);
   if (App.route !== 'theory' && thObserver) { thObserver.disconnect(); thObserver = null; }
-  ({ home: renderHome, quiz: renderQuiz, bookmark: () => renderList('bookmark'), wrong: () => renderList('wrong'), theory: renderTheory, cheat: renderCheat })[App.route]();
+  ({ home: renderHome, quiz: renderQuiz, bookmark: () => renderList('bookmark'), wrong: () => renderList('wrong'), review: renderReview, theory: renderTheory, cheat: renderCheat })[App.route]();
   updateCounts();
 }
 
@@ -435,7 +443,7 @@ function renderQuiz() {
   let badges = `<span class="chip info">${KIND_TXT[q.kind]}</span>`;
   if (correctSet(q).length > 1) badges += '<span class="chip warn">Nhiều đáp án đúng</span>';
   if (q.cert) badges += `<span class="chip ok" title="Khớp với: ${esc((q.certSrc || []).join(', '))}">✓ Chắc chắn đáp án</span>`;
-  if (q.ask) badges += '<span class="chip warn">⚑ Nên hỏi giảng viên</span>';
+  if (q.ask || (q.diff && q.diff.length)) badges += '<span class="chip warn">⚑ Cần hỏi lại</span>';
   const bm = Store.isBookmarked(n);
 
   const isExam = s.kind === 'exam';
@@ -552,6 +560,7 @@ function explainPanel(q, chosen) {
   }
   if (expl.tip) p.push(`<p><span class="lab-w">Mẹo nhớ:</span> ${esc(expl.tip)}</p>`);
   if (q.kind !== 'essay' && q.notes && q.notes.length) p.push(`<p class="muted"><b>Ghi chú trong tài liệu:</b> ${q.notes.map(esc).join(' ')}</p>`);
+  if (q.askWhy) p.push(`<p><span class="lab-w">⚑ Cần hỏi lại:</span> ${esc(q.askWhy)}</p>`);
   if (q.diff && q.diff.length) p.push(`<p class="muted"><b>Tài liệu khác chọn khác:</b> ${esc(q.diff.map(([a, b]) => `${a} chọn “${b}”`).join('; '))}. File giữ đáp án trên theo giải thích.</p>`);
   if (q.cert) p.push(`<p class="lab-g" style="font-weight:400">✓ Chắc chắn đáp án: khớp với ${esc((q.certSrc || []).join(', '))}.</p>`);
   if (q.src) p.push(`<p class="muted small">Nguồn: ${esc(q.src)}</p>`);
@@ -825,6 +834,40 @@ function renderList(kind) {
     if (!confirm('Xóa toàn bộ danh sách này?')) return;
     if (kind === 'bookmark') Store.data.bookmarks = {}; else Store.data.wrong = {};
     sel.clear(); Store.save(); renderList(kind);
+  };
+  draw();
+}
+
+/* ------------------------------------------------------------------ câu cần hỏi lại */
+function renderReview() {
+  const ns = Bank.review;
+  $('#main').innerHTML = `
+    <h1 class="t">Cần hỏi lại</h1>
+    <p class="muted">${ns.length} câu chưa chắc chắn đáp án: câu còn tranh cãi, hoặc tài liệu khác chọn đáp án khác. Mỗi câu có lý do ngắn. Chạm vào câu để làm lại câu đó.</p>
+    <input class="search" id="flt" placeholder="Lọc theo số câu hoặc từ khóa…" autocomplete="off">
+    <div class="list" id="lst"></div>
+    <div class="listbar row"><button class="btn primary" id="rvAll" ${ns.length ? '' : 'disabled'}>Ôn tất cả</button><span class="grow"></span><span class="muted small" id="rvCnt"></span></div>`;
+  const draw = () => {
+    const f = fold($('#flt').value.trim());
+    let html = '', k = 0;
+    for (const n of ns) {
+      const q = Bank.get(n), why = reviewWhy(q);
+      const meta = `Câu ${n} · ${TOPIC_NAME[q.topic] || ''}`;
+      if (f && String(n) !== f && !fold(meta + ' ' + q.stem + ' ' + why).includes(f)) continue;
+      k++;
+      html += `<div class="li rv" data-n="${n}"><span class="flag">⚑</span>
+        <div class="info"><div class="m">${esc(meta)}</div><div class="s">${esc(q.stem)}</div><div class="why-rv">${esc(why)}</div></div><span class="muted">›</span></div>`;
+    }
+    $('#lst').innerHTML = html || '<p class="muted">Không có câu nào.</p>';
+    $('#rvCnt').textContent = f ? `${k}/${ns.length} câu` : `${ns.length} câu`;
+    $$('#lst .li').forEach((li) => { li.onclick = () => startCustom([+li.dataset.n], `Câu ${li.dataset.n}`); });
+  };
+  $('#flt').oninput = draw;
+  $('#rvAll').onclick = () => {
+    let s = Store.session('reviewask');
+    if (!(s && JSON.stringify(s.qids) === JSON.stringify(ns))) s = Store.newSession('reviewask', 'Ôn câu cần hỏi lại', 'list', ns, Store.settings.mode);
+    else s.mode = Store.settings.mode;
+    openSession(s);
   };
   draw();
 }

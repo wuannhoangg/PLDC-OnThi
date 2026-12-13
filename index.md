@@ -20,6 +20,7 @@ title: PLĐC Ôn thi
 | Ôn tổng hợp | Làm lần lượt cả 858 câu hoặc theo từng chủ đề, tự lưu chỗ dừng để làm tiếp |
 | Đề thi thử | 40 câu ngẫu nhiên theo tỉ lệ các chương, có đồng hồ, điểm thang 10 |
 | Câu sai, đánh dấu | Câu làm sai tự vào danh sách đánh dấu, bỏ ra khi không cần ôn nữa |
+| Cần hỏi lại | 87 câu chưa chắc chắn đáp án, mỗi câu có lý do ngắn |
 | Giải thích | Vì sao phương án đúng, vì sao từng phương án kia sai, mẹo nhớ, nguồn |
 | Lý thuyết | 82 trang, có mục lục, tìm kiếm không cần gõ dấu và tải về file PDF |
 | Tóm tắt nhanh | Cheat sheet theo chương: con số vàng, bẫy hay gặp |

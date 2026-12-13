@@ -1,5 +1,5 @@
 /* Lưu app để dùng khi không có mạng. Đổi VERSION mỗi lần cập nhật app. */
-const VERSION = 'pldc-app-v1.3.2';
+const VERSION = 'pldc-app-v1.4.0';
 const THEORY = 'pldc-theory-v2';
 const CORE = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'apple-touch-icon.png', 'data/questions.json', 'data/theory.json', 'data/cheatsheet.html'];

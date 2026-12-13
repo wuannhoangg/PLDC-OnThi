@@ -24,6 +24,7 @@
 | Ôn tổng hợp | Cả 858 câu hoặc theo từng chủ đề, tự lưu chỗ dừng để làm tiếp |
 | Đề thi thử | 40 câu ngẫu nhiên theo tỉ lệ các chương, đồng hồ 50 phút, điểm thang 10 |
 | Câu sai, đánh dấu | Câu làm sai tự vào danh sách đánh dấu; bỏ từng câu, nhiều câu hoặc các câu đã làm đúng lại |
+| Cần hỏi lại | 87 câu chưa chắc chắn đáp án (còn tranh cãi hoặc tài liệu khác chọn khác), mỗi câu có lý do ngắn |
 | Giải thích | Vì sao đáp án đúng, vì sao từng phương án kia sai, mẹo nhớ, nguồn |
 | Lý thuyết | 82 trang, mục lục, tìm kiếm không cần gõ dấu, tải về file PDF |
 | Tóm tắt nhanh | Cheat sheet theo chương: con số vàng, bẫy hay gặp |
