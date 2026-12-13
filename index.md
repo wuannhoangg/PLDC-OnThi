@@ -6,7 +6,7 @@ title: PLĐC Ôn thi
 <div class="hero">
   <img src="app/icon-192.png" alt="Biểu tượng PLĐC Ôn thi">
   <div>
-    <p><strong>845 câu</strong> có giải thích từng phương án, <strong>82 trang</strong> lý thuyết và bản tóm tắt nhanh cho môn Pháp luật Việt Nam đại cương (SP1007).</p>
+    <p><strong>858 câu</strong> có giải thích từng phương án, <strong>82 trang</strong> lý thuyết và bản tóm tắt nhanh cho môn Pháp luật Việt Nam đại cương (SP1007).</p>
     <a class="cta" href="app/">Mở app ôn thi →</a>
     <a class="cta ghost" href="https://github.com/wuannhoangg/PLDC-OnThi">Mã nguồn</a>
   </div>
@@ -17,7 +17,7 @@ title: PLĐC Ôn thi
 | Phần | Nội dung |
 |---|---|
 | Làm bài | Hai chế độ: hiện đáp án ngay khi chọn, hoặc làm xong mới xem |
-| Ôn tổng hợp | Làm lần lượt cả 845 câu hoặc theo từng chủ đề, tự lưu chỗ dừng để làm tiếp |
+| Ôn tổng hợp | Làm lần lượt cả 858 câu hoặc theo từng chủ đề, tự lưu chỗ dừng để làm tiếp |
 | Đề thi thử | 40 câu ngẫu nhiên theo tỉ lệ các chương, có đồng hồ, điểm thang 10 |
 | Câu sai, đánh dấu | Câu làm sai tự vào danh sách đánh dấu, bỏ ra khi không cần ôn nữa |
 | Giải thích | Vì sao phương án đúng, vì sao từng phương án kia sai, mẹo nhớ, nguồn |

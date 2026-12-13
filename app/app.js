@@ -1,7 +1,7 @@
 /* PLĐC Ôn thi (web). Dữ liệu tĩnh, tiến độ lưu trong localStorage của trình duyệt. */
 'use strict';
 
-const APP_VERSION = '1.3.0';
+const APP_VERSION = '1.3.1';
 const STORE_KEY = 'pldc_onthi_progress_v1';
 const THEORY_CACHE = 'pldc-theory-v2';
 const THEORY_REV = '2';
@@ -721,7 +721,7 @@ document.addEventListener('keydown', (e) => {
   if (key === 'B') { toggleStar(); return; }
   if (q.kind === 'essay') return;
   const keys = optsOf(q).map(([k]) => k);
-  if (/^[1-6]$/.test(e.key)) { const i = +e.key - 1; if (i < keys.length) pick(keys[i]); return; }
+  if (/^[1-9]$/.test(e.key)) { const i = +e.key - 1; if (i < keys.length) pick(keys[i]); return; }
   if (q.kind === 'mcq' && keys.includes(key)) pick(key);
   if (e.key === 'Enter' && $('#confirmBtn')) confirmMulti();
 });
