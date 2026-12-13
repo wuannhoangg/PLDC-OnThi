@@ -1,0 +1,8 @@
+title: PLĐC Ôn thi
+description: Ôn thi Pháp luật Việt Nam đại cương (SP1007) trên iPad, điện thoại và máy tính
+theme: jekyll-theme-cayman
+lang: vi
+plugins:
+  - jekyll-seo-tag
+exclude:
+  - README.md

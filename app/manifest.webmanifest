@@ -1,0 +1,16 @@
+{
+  "name": "PLĐC Ôn thi",
+  "short_name": "PLĐC",
+  "description": "Ôn thi Pháp luật Việt Nam đại cương (SP1007): 845 câu, lý thuyết và tóm tắt.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070c12",
+  "theme_color": "#070c12",
+  "lang": "vi",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

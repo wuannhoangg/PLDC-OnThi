@@ -1,0 +1,33 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+/* Màu kiểu JARVIS cho trang giới thiệu */
+body { color: #1c2b36; }
+.page-header {
+  color: #dbe8f1;
+  background-color: #070c12;
+  background-image: radial-gradient(ellipse at 80% 0%, rgba(54, 200, 244, .28), transparent 60%),
+                    linear-gradient(135deg, #0f2c3b 0%, #070c12 70%);
+  border-bottom: 2px solid #36c8f4;
+}
+.project-name { letter-spacing: 4px; text-shadow: 0 0 18px rgba(54, 200, 244, .55); }
+.project-tagline { color: #9fc4d6; }
+.page-header .btn {
+  color: #36c8f4; background-color: rgba(54, 200, 244, .08); border-color: rgba(54, 200, 244, .45);
+}
+.page-header .btn:hover { color: #fff; background-color: rgba(54, 200, 244, .2); border-color: #36c8f4; }
+.main-content h1, .main-content h2, .main-content h3 { color: #0a78a8; }
+.main-content a { color: #0a78a8; }
+.main-content table th { background: #eef6fa; }
+.main-content .cta {
+  display: inline-block; padding: .8rem 1.6rem; margin: .4rem .6rem .4rem 0; border-radius: .5rem; font-weight: 600;
+  color: #36c8f4; background: #0f2c3b; border: 1px solid #36c8f4; box-shadow: 0 0 18px rgba(54, 200, 244, .3);
+  text-decoration: none;
+}
+.main-content .cta:hover { color: #fff; text-decoration: none; background: #133a4d; }
+.main-content .cta.ghost { color: #0a78a8; background: transparent; box-shadow: none; border-color: #8cc1d8; }
+.hero { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+.hero img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 0 24px rgba(54, 200, 244, .35); }
+.steps li { margin-bottom: .4rem; }
