@@ -133,6 +133,10 @@ h2.t { font-size: .85rem; color: var(--accent); letter-spacing: 2.5px; margin: 2
 .topics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
 .trow { display: grid; grid-template-columns: 1fr 90px 92px auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--row-line); }
 .trow .nm { font-size: .9rem; }
+.chap { margin-bottom: 16px; }
+.trow.chead { border-bottom: 1px solid var(--line); padding: 4px 2px 8px; margin-bottom: 6px; }
+.trow.chead .nm { font-size: 1rem; font-weight: 600; color: var(--accent); }
+.star { color: var(--amber); font-size: .78rem; margin-left: 6px; letter-spacing: 1px; white-space: nowrap; }
 .bar { height: 7px; background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .bar i { display: block; height: 100%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 .hist { display: flex; gap: 8px; flex-wrap: wrap; }

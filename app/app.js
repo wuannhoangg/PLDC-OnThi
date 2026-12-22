@@ -1,7 +1,7 @@
 /* PLĐC Ôn thi (web). Dữ liệu tĩnh, tiến độ lưu trong localStorage của trình duyệt. */
 'use strict';
 
-const APP_VERSION = '1.4.1';
+const APP_VERSION = '1.5.0';
 const STORE_KEY = 'pldc_onthi_progress_v1';
 const THEORY_CACHE = 'pldc-theory-v2';
 const THEORY_REV = '2';
@@ -9,19 +9,57 @@ const PDF_URL = 'assets/PLDC_LyThuyet.pdf';
 const pdfLink = (label) => `<a class="btn sm" href="${PDF_URL}" download="PLDC_LyThuyet.pdf" target="_blank" rel="noopener">${label}</a>`;
 const theoryImg = (i) => `assets/theory/p${String(i).padStart(3, '0')}.jpg?v=${THEORY_REV}`;
 
-const TOPICS = [
-  ['NM', 'Nhập môn'],
-  ['NN', 'Nhà nước và bộ máy nhà nước'],
-  ['PL', 'Những vấn đề chung về pháp luật'],
-  ['DS', 'Dân sự và tố tụng dân sự'],
-  ['HNGD', 'Hôn nhân và gia đình'],
-  ['TK', 'Thừa kế'],
-  ['LD', 'Pháp luật lao động'],
-  ['HS', 'Hình sự và tố tụng hình sự'],
-  ['HC', 'Pháp luật hành chính'],
-  ['KDQT', 'Doanh nghiệp, đất đai, môi trường, quốc tế'],
+// Chủ đề xếp theo sườn ôn tập 4 chương; cuối cùng là các phần ngoài sườn. Sao = mức trọng tâm.
+const CHAPTERS = [
+  ['C1', 'Chương 1. Nhà nước và Pháp luật', 3],
+  ['C2', 'Chương 2. Luật Hình sự', 0],
+  ['C3', 'Chương 3. Luật Dân sự', 0],
+  ['C4', 'Chương 4. Luật Lao động', 0],
+  ['CX', 'Ngoài sườn ôn tập', 0],
 ];
-const TOPIC_NAME = Object.fromEntries(TOPICS);
+const TOPICS = [
+  ['NN1', 'Nguồn gốc nhà nước', 'C1', 0],
+  ['NN2', 'Khái niệm, bản chất, đặc trưng nhà nước', 'C1', 0],
+  ['NN3', 'Bộ máy nhà nước CHXHCN Việt Nam', 'C1', 3],
+  ['PL1', 'Nguồn gốc, khái niệm, bản chất pháp luật', 'C1', 0],
+  ['PL2', 'Thuộc tính của pháp luật', 'C1', 0],
+  ['PL3', 'Hình thức pháp luật', 'C1', 0],
+  ['PL4', 'Cơ cấu quy phạm pháp luật', 'C1', 1],
+  ['PL5', 'Hệ thống văn bản quy phạm pháp luật', 'C1', 0],
+  ['HS1', 'Khái niệm tội phạm', 'C2', 0],
+  ['HS2', 'Dấu hiệu tội phạm, đặc biệt là lỗi', 'C2', 3],
+  ['HS3', 'Phân loại tội phạm', 'C2', 0],
+  ['HS4', 'Các giai đoạn thực hiện tội phạm', 'C2', 0],
+  ['HS5', 'Tuổi và năng lực trách nhiệm hình sự', 'C2', 1],
+  ['HS6', 'Hình phạt (cá nhân, pháp nhân thương mại)', 'C2', 0],
+  ['HS7', 'Tổng hợp hình phạt và án treo', 'C2', 3],
+  ['HS8', 'Thời hiệu, miễn TNHS, xóa án tích', 'C2', 0],
+  ['DS1', 'Đối tượng và phương pháp điều chỉnh', 'C3', 0],
+  ['DS2', 'Chủ thể: cá nhân', 'C3', 3],
+  ['DS3', 'Chủ thể: pháp nhân và chủ thể khác', 'C3', 0],
+  ['DS4', 'Tài sản', 'C3', 1],
+  ['DS5', 'Quyền đòi lại tài sản', 'C3', 1],
+  ['DS6', 'Giao dịch, hợp đồng, bồi thường ngoài hợp đồng', 'C3', 0],
+  ['TK1', 'Thừa kế: lý thuyết (cả tài sản vợ chồng)', 'C3', 3],
+  ['TK2', 'Thừa kế: bài tập chia di sản', 'C3', 3],
+  ['LD1', 'Chủ thể quan hệ lao động', 'C4', 0],
+  ['LD2', 'Thử việc', 'C4', 0],
+  ['LD4', 'Hợp đồng lao động', 'C4', 0],
+  ['LD5', 'Chấm dứt hợp đồng lao động', 'C4', 0],
+  ['LD6', 'Kỷ luật lao động', 'C4', 1],
+  ['LD7', 'Thời giờ làm việc, tiền lương, thỏa ước', 'C4', 0],
+  ['XNN', 'Nhà nước, pháp luật: chức năng, kiểu, hình thức nhà nước, vi phạm pháp luật', 'CX', 0],
+  ['XHS', 'Hình sự: giảm thời hạn chấp hành án', 'CX', 0],
+  ['XTT', 'Tố tụng hình sự, dân sự, hành chính', 'CX', 0],
+  ['XHN', 'Hôn nhân và gia đình', 'CX', 0],
+  ['XHC', 'Pháp luật hành chính', 'CX', 0],
+  ['XKD', 'Doanh nghiệp, đất đai, môi trường, quốc tế', 'CX', 0],
+  ['XNM', 'Nhập môn môn học', 'CX', 0],
+];
+const TOPIC_NAME = Object.fromEntries(TOPICS.map(([c, nm]) => [c, nm]));
+const TOPIC_CHAP = Object.fromEntries(TOPICS.map(([c, , ch]) => [c, ch]));
+const CHAP_NAME = Object.fromEntries(CHAPTERS.map(([c, nm]) => [c, nm]));
+const stars = (k) => (k ? `<span class="star" title="Mức trọng tâm">${'★'.repeat(k)}</span>` : '');
 const TF_OPTS = [['Đ', 'Đúng'], ['S', 'Sai']];
 const KIND_TXT = { mcq: 'Trắc nghiệm', tf: 'Nhận định Đúng/Sai', essay: 'Tự luận, bài tập' };
 
@@ -63,7 +101,11 @@ const Bank = {
     this.review = data.filter((q) => q.ask || (q.diff && q.diff.length)).map((q) => q.n);
   },
   get(n) { return this.byN[n]; },
-  topicNs(topic) { return this.items.filter((q) => topic === 'all' || q.topic === topic).map((q) => q.n); },
+  // topic: 'all', mã chủ đề (NN3...) hoặc 'ch:C1' cho cả chương
+  topicNs(topic) {
+    const ch = topic.startsWith('ch:') ? topic.slice(3) : null;
+    return this.items.filter((q) => topic === 'all' || (ch ? TOPIC_CHAP[q.topic] === ch : q.topic === topic)).map((q) => q.n);
+  },
 };
 const correctSet = (q) => [...(q.ans || [])].sort();
 function reviewWhy(q) {
@@ -144,14 +186,14 @@ const Store = {
 
 function makeExam(total = 40) {
   const pools = {};
-  for (const n of Bank.objective) (pools[Bank.get(n).topic] ||= []).push(n);
+  for (const n of Bank.objective) (pools[TOPIC_CHAP[Bank.get(n).topic]] ||= []).push(n);
   const size = Object.values(pools).reduce((a, v) => a + v.length, 0);
   const quota = {}, take = {};
   for (const [t, v] of Object.entries(pools)) { quota[t] = (total * v.length) / size; take[t] = Math.floor(quota[t]); }
   let rest = total - Object.values(take).reduce((a, b) => a + b, 0);
   Object.keys(quota).sort((a, b) => (quota[b] - take[b]) - (quota[a] - take[a])).slice(0, rest).forEach((t) => take[t]++);
   const picked = [];
-  for (const [t] of TOPICS) {
+  for (const [t] of CHAPTERS) {
     if (!pools[t] || !take[t]) continue;
     const arr = [...pools[t]];
     for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
@@ -210,16 +252,21 @@ function renderHome() {
   const exOpen = ex && !ex.submitted;
   const mode = st.settings.mode;
 
-  let topicRows = '';
-  for (const [code, name] of TOPICS) {
+  const topicRow = (code, name, k, cls = '') => {
     const ns = Bank.topicNs(code);
     const dn = ns.filter((n) => att[String(n)]).length;
     const okn = ns.filter((n) => att[String(n)] && att[String(n)].last).length;
     const s = st.session('review:' + code);
-    topicRows += `<div class="trow"><div class="nm">${esc(name)}</div>
+    return `<div class="trow${cls}"><div class="nm">${esc(name)}${stars(k)}</div>
       <div class="bar"><i style="width:${ns.length ? (100 * dn) / ns.length : 0}%"></i></div>
       <div class="muted small">${dn}/${ns.length} · nắm ${okn}</div>
       <button class="btn sm ghost" data-topic="${code}">${s ? 'Tiếp tục' : 'Ôn'} ›</button></div>`;
+  };
+  let topicRows = '';
+  for (const [ch, chName, chK] of CHAPTERS) {
+    const rows = TOPICS.filter(([c, , tch]) => tch === ch && Bank.topicNs(c).length).map(([c, nm, , k]) => topicRow(c, nm, k)).join('');
+    if (!rows) continue;
+    topicRows += `<div class="chap">${topicRow('ch:' + ch, chName, chK, ' chead')}<div class="card topics">${rows}</div></div>`;
   }
 
   $('#main').innerHTML = `
@@ -256,7 +303,7 @@ function renderHome() {
   ${exOpen ? '<div class="row" style="margin-top:8px"><button class="btn sm ghost" id="aNewExam">Bỏ đề đang làm, tạo đề mới 40 câu</button></div>' : ''}
 
   <h2 class="t">Ôn theo chủ đề</h2>
-  <div class="card topics">${topicRows}</div>
+  ${topicRows}
 
   ${hist.length ? `<h2 class="t">Lịch sử thi thử</h2><div class="hist">${hist.slice(-10).reverse().map((x) =>
     `<span>${fmtDate(x.ts)} · <b>${x.ok}/${x.total}</b> · ${(10 * x.ok / x.total).toFixed(1)} điểm · ${fmtTime(x.elapsed)}</span>`).join('')}</div>` : ''}
@@ -387,7 +434,7 @@ function openSession(s) {
 function startReview(topic) {
   const key = 'review:' + topic;
   let s = Store.session(key);
-  if (!s) s = Store.newSession(key, topic === 'all' ? 'Ôn tổng hợp' : 'Ôn: ' + TOPIC_NAME[topic], 'review', Bank.topicNs(topic), Store.settings.mode);
+  if (!s) s = Store.newSession(key, topic === 'all' ? 'Ôn tổng hợp' : 'Ôn: ' + (TOPIC_NAME[topic] || CHAP_NAME[topic.slice(3)]), 'review', Bank.topicNs(topic), Store.settings.mode);
   else {
     s.mode = Store.settings.mode;
     const extra = Bank.topicNs(topic).filter((n) => !s.qids.includes(n));
@@ -660,7 +707,7 @@ function gradeExam(s) {
     const good = !!(ch && ch.length) && isCorrect(q, ch);
     if (ch && ch.length && !isRevealed(n)) Store.record(n, good);
     ok += good;
-    const a = by[q.topic] || [0, 0]; by[q.topic] = [a[0] + good, a[1] + 1];
+    const chp = TOPIC_CHAP[q.topic]; const a = by[chp] || [0, 0]; by[chp] = [a[0] + good, a[1] + 1];
   }
   s.submitted = true; s.score = ok;
   s.revealed = [...s.qids];
@@ -670,13 +717,13 @@ function gradeExam(s) {
 }
 function showResult(s, ok, by) {
   const total = s.qids.length;
-  const rows = TOPICS.filter(([c]) => by[c]).map(([c, nm]) => `<tr><td>${esc(nm)}</td><td>${by[c][0]}/${by[c][1]}</td></tr>`).join('');
+  const rows = CHAPTERS.filter(([c]) => by[c]).map(([c, nm]) => `<tr><td>${esc(nm)}</td><td>${by[c][0]}/${by[c][1]}</td></tr>`).join('');
   const sc = (10 * ok) / total;
   const msg = sc >= 8 ? 'Rất tốt, giữ phong độ.' : sc >= 5 ? 'Đạt, xem lại các câu sai để chắc hơn.' : 'Chưa đạt, ôn lại câu sai và phần tóm tắt nhé.';
   showModal(`<h3>${esc(s.title)}</h3>
     <div class="row" style="align-items:flex-end;gap:16px"><div class="score">${sc.toFixed(1)}</div>
       <div class="muted">${ok}/${total} câu đúng · ${fmtTime(s.elapsed)}<br>${msg}</div></div>
-    <table class="mini"><tr><th>Chủ đề</th><th>Đúng</th></tr>${rows}</table>
+    <table class="mini"><tr><th>Chương</th><th>Đúng</th></tr>${rows}</table>
     <div class="row" style="justify-content:flex-end">
       <button class="btn" id="rHome">Về tổng quan</button>
       <button class="btn" id="rNew">Đề mới</button>

@@ -17,7 +17,7 @@ title: PLĐC Ôn thi
 | Phần | Nội dung |
 |---|---|
 | Làm bài | Hai chế độ: hiện đáp án ngay khi chọn, hoặc làm xong mới xem |
-| Ôn tổng hợp | Làm lần lượt cả 858 câu hoặc theo từng chủ đề, tự lưu chỗ dừng để làm tiếp |
+| Ôn tổng hợp | Làm lần lượt cả 858 câu, cả một chương hoặc từng chủ đề theo sườn ôn tập, tự lưu chỗ dừng để làm tiếp |
 | Đề thi thử | 40 câu ngẫu nhiên theo tỉ lệ các chương, có đồng hồ, điểm thang 10 |
 | Câu sai, đánh dấu | Câu làm sai tự vào danh sách đánh dấu, bỏ ra khi không cần ôn nữa |
 | Cần hỏi lại | 87 câu chưa chắc chắn đáp án, mỗi câu có lý do ngắn |

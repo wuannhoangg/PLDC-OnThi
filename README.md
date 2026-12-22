@@ -21,7 +21,7 @@
 | Phần | Nội dung |
 |---|---|
 | Làm bài | Hai chế độ: hiện đáp án ngay khi chọn, hoặc làm xong mới xem |
-| Ôn tổng hợp | Cả 858 câu hoặc theo từng chủ đề, tự lưu chỗ dừng để làm tiếp |
+| Ôn tổng hợp | Cả 858 câu, cả một chương hoặc từng chủ đề (xếp theo sườn ôn tập 4 chương, phần ngoài sườn để cuối), tự lưu chỗ dừng để làm tiếp |
 | Đề thi thử | 40 câu ngẫu nhiên theo tỉ lệ các chương, đồng hồ 50 phút, điểm thang 10 |
 | Câu sai, đánh dấu | Câu làm sai tự vào danh sách đánh dấu; bỏ từng câu, nhiều câu hoặc các câu đã làm đúng lại |
 | Cần hỏi lại | 87 câu chưa chắc chắn đáp án (còn tranh cãi hoặc tài liệu khác chọn khác), mỗi câu có lý do ngắn |
