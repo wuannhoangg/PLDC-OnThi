@@ -1,7 +1,7 @@
 /* PLĐC Ôn thi (web). Dữ liệu tĩnh, tiến độ lưu trong localStorage của trình duyệt. */
 'use strict';
 
-const APP_VERSION = '1.5.0';
+const APP_VERSION = '1.6.0';
 const STORE_KEY = 'pldc_onthi_progress_v1';
 const THEORY_CACHE = 'pldc-theory-v2';
 const THEORY_REV = '2';
@@ -44,6 +44,7 @@ const TOPICS = [
   ['TK2', 'Thừa kế: bài tập chia di sản', 'C3', 3],
   ['LD1', 'Chủ thể quan hệ lao động', 'C4', 0],
   ['LD2', 'Thử việc', 'C4', 0],
+  ['LD3', 'Học nghề, tập nghề, đào tạo nghề', 'C4', 0],
   ['LD4', 'Hợp đồng lao động', 'C4', 0],
   ['LD5', 'Chấm dứt hợp đồng lao động', 'C4', 0],
   ['LD6', 'Kỷ luật lao động', 'C4', 1],
